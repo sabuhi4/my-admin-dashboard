@@ -1,11 +1,4 @@
 import { z } from 'zod';
-import type {
-    ColumnOrderState,
-    ColumnPinningState,
-    ColumnSizingState,
-    SortingState,
-    VisibilityState,
-} from '@tanstack/react-table';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { immer } from 'zustand/middleware/immer';
@@ -32,13 +25,7 @@ const TableState = z.object({
         })
         .catch({ left: [], right: [] }),
     columnVisibility: z.record(z.string(), z.boolean()).catch({}),
-}) satisfies z.ZodType<{
-    columnSorting: SortingState;
-    columnOrder: ColumnOrderState;
-    columnSizing: ColumnSizingState;
-    columnPinning: ColumnPinningState;
-    columnVisibility: VisibilityState;
-}>;
+});
 
 export type TableState = z.infer<typeof TableState>;
 
